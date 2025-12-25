@@ -1,0 +1,351 @@
+/* --------------------------------------------------
+   GLOBAL BASE STYLES
+-------------------------------------------------- */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Poppins",sans-serif;
+}
+
+body{
+    width:100%;
+    min-height:100vh;
+    background:#ffeccc;
+    color:#222;
+    transition:.3s ease;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{ width:7px; }
+::-webkit-scrollbar-thumb{
+    background:#ffa33a; 
+    border-radius:50px;
+}
+::-webkit-scrollbar-thumb:hover{ background:#ff8f00; }
+
+/* --------------------------------------------------
+   HEADER
+-------------------------------------------------- */
+header{
+    height:65px;
+    width:100%;
+    background:black;
+    color:white;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 2px 10px rgba(0,0,0,.4);
+}
+
+.container{
+    width:92%;
+    display:flex;justify-content:space-between;align-items:center;
+}
+
+.logo{font-size:26px;font-weight:600;}
+
+nav ul li{
+    display:inline-block;
+    margin-left:22px;
+    font-size:15px;font-weight:600;
+    cursor:pointer;
+}
+
+/* MODE BUTTON */
+#themeToggle{
+    position:absolute;left:15px;
+    background:none;color:white;
+    border:none;font-size:22px;cursor:pointer;
+}
+
+/* DARK MODE */
+body.dark{
+    background:#1b1b1b;color:#eee;
+}
+body.dark nav ul li{ color:#fff; }
+body.dark header{ background:#111; }
+
+body.dark .recipe-card,
+body.dark .extra-box,
+body.dark .ingredients-box,
+body.dark .steps-box,
+body.dark .modal-content,
+body.dark .recipe-top-card{
+    background:#242424 !important;
+    color:#fff;
+}
+
+/* --------------------------------------------------
+   HERO SECTION
+-------------------------------------------------- */
+.hero{
+    height:92vh;
+    background:url("hero.png") center/cover no-repeat;
+    display:flex;justify-content:center;align-items:center;
+    flex-direction:column;
+    color:white;
+    text-shadow:0 3px 8px rgba(0,0,0,.7);
+    padding:0 20px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    text-align:center;
+
+}
+
+.hero h2{
+    font-size:42px;
+    font-weight:700;
+    margin-bottom:10px;
+}
+.hero p{
+    font-size:20px;
+    opacity:.9;
+    margin-bottom:18px;
+}
+
+/* SEARCH */
+/* ----------- SEARCH BAR STYLING ----------- */
+.search-box{
+    width:100%;
+    max-width:650px;
+    margin:28px auto 0;
+    background:white;
+    display:flex;
+    align-items:center;
+    border-radius:50px;
+    overflow:hidden;
+    box-shadow:0 6px 30px rgba(0,0,0,.35);
+}
+
+/* Input takes full space */
+.search-box input{
+    flex:1;
+    padding:16px 22px;
+    border:none;
+    font-size:1.1rem;
+    outline:none;
+}
+
+/* Search + Mic wrapper */
+.search-actions{
+    display:flex;
+}
+
+/* Search Button */
+.search-btn{
+    background:#ff4b4b;
+    color:#fff;
+    padding:16px 28px;
+    border:none;
+    font-size:1rem;
+    font-weight:600;
+    cursor:pointer;
+    border-left:1px solid rgba(255,255,255,.35);
+    transition:.3s;
+}
+.search-btn:hover{ background:#e90000; }
+
+/* MIC */
+.mic-btn{
+    background:#ff4b4b;
+    color:#fff;
+    border:none;
+    padding:16px 22px;
+    font-size:22px;
+    cursor:pointer;
+    transition:.3s;
+    border-left:1px solid rgba(255,255,255,.35);
+}
+.mic-btn:hover{ background:#c60000; }
+
+/* Dark mode support */
+body.dark .search-box{ background:#333; box-shadow:none; }
+body.dark .search-box input{ color:white; }
+
+/* --------------------------------------------------
+   FEATURED RECIPE SECTION
+-------------------------------------------------- */
+.Recipes{
+    text-align:center;
+    padding:70px 40px 40px;
+}
+
+.Recipes h2{
+    font-size:40px;font-weight:800;
+    color:#333;margin-bottom:20px;
+}
+.Recipes h2::after{
+    content:"";
+    display:block;
+    width:85px;height:4px;
+    background:#ffa500;
+    border-radius:2px;
+    margin:12px auto;
+}
+
+body.dark .Recipes h2{ color:white; }
+
+/* Dropdown */
+.select-box{
+    width:290px;background:white;
+    border:2px solid #ff9f50;
+    padding:12px;font-size:15px;
+    border-radius:30px;
+    cursor:pointer;
+    margin:20px auto 35px;
+    font-weight:600;
+    transition:.3s;
+}
+.select-box:hover{ border-color:#ff7a00; }
+
+/* --------------------------------------------------
+   RECIPE CARDS
+-------------------------------------------------- */
+/* Recipe Cards Layout - Aamne Samne (Side by Side) */
+.recipe-section{
+    display:flex;
+    flex-wrap:wrap;            /* allows wrapping properly */
+    justify-content:center;    /* aligns cards center */
+    gap:25px;                  /* nice spacing between cards */
+    padding:20px 30px;
+}
+
+/* Card Style */
+.recipe-card{
+    width:260px;               /* fixed size for equal look */
+    background:#fff;
+    border-radius:16px;
+    box-shadow:0 8px 20px rgba(0,0,0,.1);
+    transition:.3s;
+    cursor:pointer;
+    overflow:hidden;
+    text-align:center;
+}
+.recipe-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 15px 30px rgba(255,140,0,.35);
+}
+.recipe-card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+}
+.recipe-card h3{
+    padding:12px 0 16px;
+    font-size:1.15rem;
+    font-weight:600;
+}
+
+/* Responsive */
+@media(max-width:700px){
+    .recipe-card{width:45%;}
+}
+@media(max-width:480px){
+    .recipe-card{width:90%;}
+}
+
+/* --------------------------------------------------
+   MODAL POPUP
+-------------------------------------------------- */
+.modal{
+    position:fixed;inset:0;
+    background:rgba(0,0,0,.75);
+    display:none;justify-content:center;
+    align-items:flex-start;
+    overflow-y:auto;padding:60px 0;
+    z-index:2000;
+}
+.modal.active{ display:flex; }
+
+.modal-content{
+    width:78%;
+    background:#fff8ec;
+    border-radius:22px;
+    padding:35px;
+    animation:popup .35s ease;
+    text-align:center;
+}
+@keyframes popup{
+    0%{ transform:scale(.85);opacity:0;}
+    100%{ transform:scale(1);opacity:1;}
+}
+
+.modal-img{
+    width:65%;max-height:360px;
+    border-radius:18px;
+    object-fit:cover;
+    margin:18px auto 25px;
+}
+
+/* GRID CONTENT */
+.recipe-flex{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:28px;margin-top:25px;
+}
+@media(max-width:800px){
+    .recipe-flex{ grid-template-columns:1fr; }
+    .modal-img{ width:90%; }
+}
+
+.ingredients-box,.steps-box{
+    background:white;
+    border-radius:14px;
+    padding:20px;
+    text-align:left;
+    box-shadow:0 3px 10px rgba(0,0,0,.08);
+}
+#modalIngredients li,#modalSteps li{
+    margin-bottom:8px;font-size:16px;
+}
+
+/* Steps numbering */
+#modalSteps{ counter-reset:step; }
+#modalSteps li{
+    list-style:none;
+    padding-left:40px;position:relative;
+}
+#modalSteps li::before{
+    counter-increment:step;
+    content:counter(step);
+    width:26px;height:26px;
+    position:absolute;left:0;top:0;
+    border-radius:50%;
+    background:#ff9b00;color:white;
+    display:flex;justify-content:center;align-items:center;
+    font-weight:700;
+}
+
+/* Extra sections */
+.extra-box{
+    margin-top:25px;padding:20px;
+    background:white;border-radius:14px;
+    text-align:left;
+    box-shadow:0 3px 10px rgba(0,0,0,.08);
+}
+.extra-box h3{ font-size:18px;margin-bottom:10px;font-weight:700; }
+
+/* Buttons */
+.modal-buttons{ margin-top:28px; }
+.modal-buttons button{
+    padding:10px 26px;border:none;
+    background:#b8860b;color:white;
+    border-radius:8px;margin:0 8px;
+    cursor:pointer;font-size:15px;
+    transition:.2s;
+}
+.modal-buttons button:hover{ background:#8a6600; }
+
+.close{
+    background:#cc2626 !important;
+}
+.close:hover{ background:#9e1b1b !important; }
+
+/* Print button aesthetic */
+.print-btn{
+    background:#8b4513!important;
+    border-radius:25px;padding:8px 16px;
+}
+.print-btn:hover{opacity:.85;}

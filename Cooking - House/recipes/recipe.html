@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recipes By "The Hearth and Whisk"</title>
+<link rel="stylesheet" href="recipe.css">
+</head>
+
+<body>
+
+<header>
+    <button id="themeToggle">🌙</button>
+    <div class="container">
+        <h1 class="logo">The Hearth and Whisk</h1>
+        <nav>
+            <ul class="nav-list">
+                <li>Home</li>
+                <li>About</li>
+                <li>Recipes</li>
+                <li>Contact</li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<section class="hero">
+  <div class="hero-section">
+    <h2>Welcome to our Recipe Collection!</h2>
+    <p>Search Mouth Watering Recipes to satisfy your cravings</p>
+    <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search Recipe">
+
+    <div class="search-actions">
+        <button class="search-btn" onclick="searchRecipe()">Search</button>
+        <button class="mic-btn" id="voiceSearchBtn">🎤</button>
+    </div>
+  </div>
+</section>
+
+
+<section class="Recipes">
+
+<h2>Featured Recipes</h2>
+
+<select id="countrySelect" onchange="loadRegions()" class="select-box">
+    <option value="">🌍 Select Country</option>
+    <option value="india">🇮🇳 India</option>
+    <option value="china">🇨🇳 China</option>
+    <option value="nepal">🇳🇵 Nepal</option>
+    <option value="italy">🇮🇹 Italy</option>
+    <option value="usa">🇺🇸 USA</option>
+    <option value="mexico">🇲🇽 Mexico</option>
+    <option value="japan">🇯🇵 Japan</option>
+    <option value="korea">🇰🇷 Korea</option>
+    <option value="thailand">🇹🇭 Thailand</option>
+    <option value="france">🇫🇷 France</option>
+</select>
+
+<div id="regionBox" style="display:none;">
+<select id="regionSelect" onchange="showRecipes()" class="select-box">
+    <option value="">📍 Select Indian Region</option>
+</select>
+</div>
+
+
+<!-- Recipes List -->
+<div id="recipes" class="recipe-section"></div>
+</section>
+
+
+<div id="recipeModal" class="modal">
+    <div class="modal-content">
+
+        <h2 id="modalTitle"></h2>
+        <img id="modalImg" class="modal-img">
+
+        <div class="recipe-flex">
+            <div class="ingredients-box">
+                <h3>🧾 Ingredients</h3>
+                <ul id="modalIngredients"></ul>
+            </div>
+          
+            <div class="steps-box">
+                <h3>👨‍🍳 Steps</h3>
+                <ol id="modalSteps"></ol>
+            </div>
+        </div>
+
+        <div id="chefTipsBox" class="extra-box"><h3>💡 Chef Tips</h3><ul id="chefTipsList"></ul></div>
+        <div id="serveWithBox" class="extra-box"><h3>🍽 Serve With</h3><p id="serveWithText"></p></div>
+        <div id="variationsBox" class="extra-box"><h3>🔄 Variations</h3><ul id="variationsList"></ul></div>
+        <div id="nutritionBox" class="extra-box"><h3>💪 Nutrition</h3><p id="nutritionText"></p></div>
+
+        <div class="modal-buttons">
+            <button onclick="window.print()">🖨 Print Recipe</button>
+            <button class="close" onclick="closeModal()">❌ Close</button>
+        </div>
+    </div>
+</div>
+<script src="recipe.js"></script>
+
+</body>
+</html>
